@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: strategic-benz-f1bd21602a-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-da4ed9-coll-b3dcb8f1f02346d9a3a09da5d97469d6/ # e.g. /infallible-naveen-... strategic-benz-f1bd21602a/
+  scaleTargetRef:
+    name: strategic-benz-f1bd21602a-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: strategic-benz-f1bd21602a-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
